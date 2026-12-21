@@ -2,7 +2,7 @@
 
 以王希孟《千里江山图》为背景的 3D 山水探索游戏，包含六卷场景、现场交互、书信叙事与山河全景。
 
-**在线游玩：https://elliottt001.github.io/qinglv-zhixia/**
+**在线游玩：https://qinglv-zhixia.elliotttzhang.cn/**
 
 使用支持 WebGL 2 的现代浏览器，并开启硬件加速。首次打开需要加载游戏脚本和资源。
 
@@ -39,4 +39,6 @@ npm start
 
 资源出处与复用说明见 [来源.txt](来源.txt)，书信字形说明见 [字形说明.txt](字形说明.txt)。Three.js 使用 MIT 许可，文鱼字形使用 SIL Open Font License；相关许可全文随仓库保留。两首音乐及参考音效的来源与授权核对状态也记载于来源说明。各项资源的许可分别适用。
 
-GitHub Pages 从 `main` 分支根目录发布。修改源码后需执行构建并提交更新后的 `vendor/islet.js`。
+GitHub Pages 从 `main` 分支根目录发布，`CNAME` 文件固定自定义域名。修改源码后需执行构建并提交更新后的 `vendor/islet.js`，保留 `CNAME` 即可沿用正式网址。
+
+DNS：`qinglv-zhixia` 的 CNAME 指向 `elliottt001.github.io`，使用 DNS only；GitHub Pages 管理 HTTPS 证书。该部署无需本地电脑或开发服务器保持运行。
