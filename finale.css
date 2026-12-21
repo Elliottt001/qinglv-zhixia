@@ -1,0 +1,9 @@
+#finalWork{position:fixed;bottom:3vh;right:3vw;z-index:4;width:min(400px,94vw);padding:15px 19px;color:#353e32;background:linear-gradient(115deg,#faf2dbee,#e2d7b8fa);border:1px solid #aa9b73;border-top:3px solid #a97e39;box-shadow:0 5px 26px #29413335}
+#finalWork header{display:flex;align-items:center;justify-content:space-between;color:#625a44;font-size:12px}#finalWork h2{font-size:22px;margin:9px 0 3px}#finalWork p{margin:8px 0;font-size:14px}#finalWork progress{width:100%;accent-color:#88652b}
+#ridges{display:block;width:100%;height:min(16vh,144px);touch-action:none;background:linear-gradient(#e3e0c9,#f1e7cb);border-block:1px solid #c2b28c}
+#finalWork [hidden],#visits[hidden]{display:none}#finalAction{background:#526555;color:#fff5dc;touch-action:none}
+#visits{border-block:1px solid #bdaf8b;padding:7px 0;margin:7px 0;display:flex;flex-wrap:wrap;gap:4px}#visits button{font-size:12px}
+#atlas{max-height:90vh;overflow:auto}#atlas:has(#visits:not([hidden])) svg{max-height:22vh}
+#mapStatus.full-hand{color:#963e2c}#page #piece.magnified{width:auto;max-width:100%;height:auto;max-height:none;object-fit:contain}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none}
+#paper.large img{width:auto;max-width:none}

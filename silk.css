@@ -1,0 +1,47 @@
+#pastime{right:24px;top:65px;display:flex;gap:5px}#pastime button{font-size:13px;color:#794834;background:#eee4cded}
+#airText{bottom:54px;left:24px;padding:4px 8px;background:#ece4cddf;font-size:12px;pointer-events:none}
+.clear #pastime,.clear #airText{display:none}
+#hours,#photo{max-width:min(400px,90vw)}#hours p,#photo p{font-size:14px;color:#5b6254}#photo label{display:block;margin:7px 0}
+#watches{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}#watches [aria-pressed=true]{border:2px solid #a15c3d}
+#tour{width:min(96vw,1500px);max-width:96vw}#tour h2{margin-bottom:10px}#silkWindow{width:100%;height:min(63vh,620px);overflow:hidden;background:#c2b08c}
+#silkRoll{display:flex;height:100%;width:max-content}#silkRoll img{display:block;height:100%;max-width:none;flex:none}
+.tour-foot{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;flex-wrap:wrap}.tour-foot input{min-width:80px;flex:1;accent-color:#904d38}
+#rest{max-height:90dvh;overflow:auto}
+#travelPrefs{display:grid;gap:7px;margin-bottom:10px;accent-color:var(--red)}
+#travelPrefs label{display:grid;grid-template-columns:1fr auto;gap:1px 12px;align-items:center;font-size:14px}
+#travelPrefs output{color:var(--red);font-variant-numeric:tabular-nums}
+#travelPrefs input[type=range]{grid-column:1/-1;width:100%;margin:0;accent-color:var(--red)}
+#travelPrefs input[type=checkbox]{justify-self:end}
+#audioPrefs{border-top:1px solid var(--line)}
+#audioPrefs summary{padding:8px 0;cursor:pointer;font-size:14px}
+#audioPrefs summary::marker{color:var(--red)}
+#audioPrefs .sound-options{display:grid;gap:7px}
+.quiet-motion *,.quiet-motion *::after{animation-duration:0s!important;transition-duration:0s!important}
+.quiet-motion #mistTrial[data-beat=open],.quiet-motion .instrument,.quiet-motion #river,.quiet-motion #finalWork{border:2px solid #3b554a}
+@media(pointer:coarse){#touch button{min-height:42px}.clear #touch{display:none}.afloat #touch,.working #touch{display:none}#airText{left:auto;right:12px;bottom:48px}}
+@media(max-width:640px){#pastime{top:50px;right:9px}#pastime button{font-size:12px}#tour{padding:10px}#silkWindow{height:50dvh}}
+
+/* Only the tools sit on a surface. The line above them belongs to the landscape. */
+:root{--dock-bottom:max(14px,env(safe-area-inset-bottom))}
+#travelDock{left:50%;bottom:var(--dock-bottom);transform:translateX(-50%);text-align:center;pointer-events:none}
+#travelDock nav{display:inline-flex;align-items:center;padding:3px 6px;border:1px solid #b6c2a573;border-radius:3px;background:#233b33da;box-shadow:0 3px 18px #18281d35;backdrop-filter:blur(10px);pointer-events:auto}
+#travelDock button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:3px 12px;border:0;border-radius:0;background:transparent;color:#f5ecd7;font-size:13px;white-space:nowrap}
+#travelDock button+button{border-left:1px solid #d3d9be42}
+#dayNightBtn:not([data-phase=night]) .to-day,#dayNightBtn[data-phase=night] .to-night{display:none}
+#travelDock button:is(:hover,:focus-visible,[aria-pressed=true]){background:#e3debb20;color:white}
+#travelDock svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.travel-hint,#fullscreenNote{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin:0 0 6px;white-space:nowrap;font-size:12px;letter-spacing:.08em;color:#fff8df;text-shadow:0 1px 3px #13271f,0 0 5px #182c25;pointer-events:none}
+#fullscreenNote:not(:empty){z-index:1;padding:1px 7px;background:#354b41}
+.touch-tip,body:has(dialog[open]) .travel-hint{display:none}
+.actions{bottom:calc(var(--dock-bottom) + 77px)}
+.dock-panel[open]{position:fixed;inset:auto 0 calc(var(--dock-bottom) + 55px);margin:0 auto;width:min(350px,90vw);max-height:calc(100dvh - var(--dock-bottom) - 86px);overflow:auto;border-top:2px solid #617863;outline:0}
+.dock-panel::backdrop{background:#14271e33}
+.dock-panel dl{margin:0;font-size:14px;line-height:1.6}.dock-panel dt{color:#815036}.dock-panel dd{margin:0 0 8px}
+@media(pointer:coarse){.mouse-tip{display:none}.touch-tip{display:inline}#travelDock button{min-height:44px}}
+@media(max-width:720px){
+  :root{--dock-bottom:calc(47px + env(safe-area-inset-bottom))}
+  #touch{bottom:calc(var(--dock-bottom) + 80px)}
+  .actions{bottom:calc(var(--dock-bottom) + 80px);max-width:calc(100vw - 161px)}
+  #airText{bottom:9px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+  .travel-hint{font-size:10px;letter-spacing:.02em}
+}

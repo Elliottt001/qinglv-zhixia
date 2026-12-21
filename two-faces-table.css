@@ -1,0 +1,231 @@
+/* The lamp, letter, silk and camera remain in the same places across all four views. */
+:is(#tf-ending,#cover) .tf-return-table {
+  --red-edge: #893b2c;
+  --paper: #f4e9ce;
+  --still-roll: translate(-50%, -50%) rotate(-3deg);
+  box-sizing: border-box;
+  height: clamp(206px, 43dvh, 408px);
+  isolation: isolate;
+  overflow: hidden;
+  perspective: 1100px;
+  border: 1px solid #4b3c30;
+  background:
+    radial-gradient(ellipse at 87% 17%, #ffdf9b75, transparent 42%),
+    radial-gradient(ellipse at 9% 116%, #0e171bb8, transparent 60%),
+    repeating-linear-gradient(177deg, transparent 0 4px, #825b322e 5px, transparent 7px 16px),
+    repeating-linear-gradient(2deg, #4e3b2e55 0 1px, transparent 2px 8px, #b49a641a 9px 10px, transparent 11px 20px),
+    linear-gradient(159deg, #3c3730, #65503b 49%, #574533 76%, #49382b);
+  box-shadow: inset 0 1px 2px #ddbf835e, inset 0 0 46px #231e2161;
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-desk-silk {
+  position: absolute;
+  left: 21%;
+  top: 24%;
+  width: 73%;
+  height: 58%;
+  box-sizing: border-box;
+  transform: rotate(-2deg);
+  background:
+    linear-gradient(115deg, #41372b20, transparent 59%, #fff0bc38),
+    repeating-linear-gradient(90deg, transparent 0 3px, #5a544211 3px 4px),
+    repeating-linear-gradient(0deg, #c6b69a38 0 1px, transparent 1px 3px), #c4b48f;
+  border: 1px solid #594835;
+  outline: 1px solid #bbb08d75;
+  outline-offset: -4px;
+  box-shadow: -2px 4px 4px #211a1c63;
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-old-letter {
+  z-index: 2;
+  width: clamp(62px, 14%, 143px);
+  height: 58%;
+  bottom: 18%;
+  left: 6.5%;
+  display: block;
+  margin: 0;
+  padding: clamp(9px, 1.4vw, 17px);
+  box-sizing: border-box;
+  color: #413b31;
+  border: 1px solid #baa885;
+  border-right: 2px solid var(--red-edge);
+  background:
+    linear-gradient(173deg, transparent 45%, #c3aa7b15 48%, #fff8da66 49%, transparent 51%),
+    linear-gradient(115deg, #ceb98c, #ecdebc 56%, var(--paper));
+  box-shadow: -5px 7px 7px #201b1973, -1px 2px 1px #362a23a6;
+  font-family: 'Songti SC', 'STSong', 'SimSun', serif;
+  transform: rotate(-7deg);
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-letter-title {display:block; white-space:nowrap; margin-block-end:.3em; color: #624632; line-height: 1.2; letter-spacing: .09em;}
+:is(#tf-ending,#cover) .tf-return-table .tf-letter-line {display:block; line-height: 1.43; font-size: clamp(9px, 1.05vw, 13px); letter-spacing: .06em;}
+#tf-ending .tf-paper-corner {
+  position: absolute;
+  right: -1px;
+  top: -1px;
+  width: 28%;
+  height: 21%;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  background: linear-gradient(45deg, #806a48 -20%, #f7e8c6 45%, #eeddba 75%, #a8946d);
+  transform: scale(.32);
+  transform-origin: top right;
+}
+
+:is(#tf-ending,#cover) .tf-return-table .tf-lamp {
+  z-index: 3;
+  top: 10%;
+  right: 7%;
+  width: clamp(30px, 7%, 79px);
+  height: auto;
+  aspect-ratio: 1.75;
+  transform: rotate(-9deg);
+  border-radius: 53% 47% 46% 54%;
+  border: 1px solid #685439;
+  background: radial-gradient(ellipse at 52% 34%, #8b7441 0 36%, #bea163 38% 46%, #716241 54%, #3c3f34 70%);
+  box-shadow: -3px 3px 0 #514635, -5px 7px 0 -1px #413a2d, -9px 12px 8px #201e1c80;
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-lamp::before {content: none;}
+#tf-ending .tf-oil-well {position: absolute; inset: 8% 13% 32%; border-radius: 50%; background: radial-gradient(ellipse at 68% 35%, #b5a16c, #726646 52%, #453e32 92%); border-bottom: 1px solid #b9a169;}
+#tf-ending .tf-lamp-flame {position: absolute; bottom: 51%; left: 57%; width: 13%; height: 71%; transform: rotate(10deg); border-radius: 85% 16% 71% 42%; background: radial-gradient(ellipse at 50% 82%, #fffdde 22%, #ffe5a0 54%, #f7bf73); box-shadow: 0 0 6px #ffe0a6, 0 0 17px 5px #ffd49c5e;}
+
+:is(#tf-ending,#cover) .tf-return-table .tf-hover-scroll {
+  z-index: 4;
+  box-sizing: border-box;
+  left: 57%;
+  top: 56%;
+  width: 45%;
+  height: 31%;
+  min-height: 42px;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(-5px 10px 4px #251d1a78);
+  transform: var(--still-roll);
+  transform-origin: center;
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-hover-scroll[hidden] {display: none;}
+:is(#tf-ending,#cover) .tf-return-table .tf-hover-scroll:disabled {pointer-events: none;}
+:is(#tf-ending,#cover) .tf-return-table .tf-hover-scroll::before,
+:is(#tf-ending,#cover) .tf-return-table .tf-hover-scroll::after {content: none;}
+#tf-ending .tf-scroll-spindle {
+  position: absolute; top: 27%; left: 0; width: 100%; height: 16%;
+  border: 1px solid #4e392a; border-radius: 4px;
+  background: linear-gradient(90deg, #352d23 0 1%, transparent 2% 4%, #51422f 5%, transparent 6% 93%, #392e23 94%, transparent 95% 98%, #393023 99%), linear-gradient(#4c392a, #a78557 33%, #af9468 47%, #715338 67%, #3c3025);
+}
+#tf-ending .tf-wound-silk {
+  position: absolute; top: 12%; left: 5%; width: 90%; height: 45%;
+  border-radius: 2% / 43%;
+  border: 1px solid #7d6848;
+  background:
+    linear-gradient(90deg, #a28a54 0 1%, #5a4937 1.4%, #aa966d 2%, #78654c 2.5%, transparent 3% 96%, #9a865f 97%, #554935 97.6%, #baa781 98.2%, #96805c 99%),
+    linear-gradient(90deg, transparent 5%, #8a73574d 5.3% 5.8%, #a58a6333 6% 7%, transparent 7.2% 91.7%, #9b815a33 92% 93%, #8a735755 93.5% 94%, transparent 94.3%),
+    repeating-linear-gradient(89deg, #c2b08b30 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-1deg, transparent 0 3px, #5e503c16 3px 4px),
+    linear-gradient(#aa9470 0%, #dfd0ad 15%, #f3e6c7 33%, #dbc9a2 56%, #b9a37a 81%, #806c50);
+  box-shadow: inset 0 1px 1px #fcf0d282, 0 2px 3px #4f3f2b69;
+}
+#tf-ending .tf-loose-leaf {
+  position: absolute; left: 8%; right: 8%; top: 41%; height: 57%;
+  clip-path: polygon(0 0,100% 0,99% 33%,87% 37%,63% 55%,29% 87%,4% 100%,0 96%);
+  background: linear-gradient(174deg,#a99471,#eadcbb 34%,#f1e4c6 61%,#d2ba90 93%);
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-first-fold {
+  position: absolute; inset: 10% 57% 5% 5%;
+  background: linear-gradient(25deg, #b9a67635, transparent 65%), url(assets/bridge.webp) 42% 47% / 180% auto no-repeat;
+  border-inline: 1px solid #c2a679;
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-ink-mark {
+  left: 26%; top: 64%; width: clamp(5px, .75vw, 9px); height: clamp(5px, .6vw, 7px);
+  background: #304e46;
+}
+:is(#tf-ending,#cover) .tf-return-table .tf-ink-mark::after {
+  inset: -4px -5px;
+  border-color: #f8edc0;
+  box-shadow: 0 0 4px #f8edc078;
+}
+#tf-ending[data-stage=waiting]:not(.tf-still) .tf-return-table:not(.tf-desk-still) .tf-ink-mark::after {animation: tf-quiet-ink 2s ease-out infinite;}
+#tf-ending[data-stage=arrival]:not(.tf-still) .tf-return-table:not(.tf-desk-still) .tf-hover-scroll {animation: tf-wood-landing 3.3s both;}
+#tf-ending[data-stage=arrival]:not(.tf-still) .tf-return-table .tf-old-letter {animation: none;}
+#tf-ending[data-stage=arrival]:not(.tf-still) .tf-return-table:not(.tf-desk-still) .tf-paper-corner {animation: tf-corner-lift 3.3s both;}
+#tf-ending[data-stage=arrival] .tf-desk-still .tf-hover-scroll {visibility: hidden;}
+@keyframes tf-quiet-ink {
+  0% {opacity:.67; transform:scale(.58);}
+  70%,100% {opacity:0; transform:scale(1.85);}
+}
+@keyframes tf-corner-lift {
+  0%, 11%, 59%, 100% {transform:scale(.32);}
+  22% {transform:scale(.8) skewX(8deg);}
+  32% {transform:scale(1.8) skewX(-12deg); filter:drop-shadow(-2px 3px 1px #74613c);}
+  42% {transform:scale(.67) skewX(4deg);}
+  50% {transform:scale(1.03);}
+}
+@keyframes tf-wood-landing {
+  0%, 32% {visibility:hidden; transform:translate(125%,-196%) rotate(13deg) scale(.78); filter:drop-shadow(-53px 63px 15px #241d1a16);}
+  33% {visibility:visible; transform:translate(125%,-196%) rotate(13deg) scale(.78); animation-timing-function:cubic-bezier(.2,.38,.41,.92);}
+  67% {transform:translate(-44%,-80%) rotate(-6deg) scale(.99); filter:drop-shadow(-15px 25px 9px #281d1b52); animation-timing-function:ease-in;}
+  84% {transform:translate(-50%,-47%) rotate(-2.6deg); filter:drop-shadow(-3px 6px 3px #201a186e); animation-timing-function:ease-out;}
+  91% {transform:translate(-50%,-53%) rotate(-3.3deg);}
+  100% {transform:var(--still-roll); filter:drop-shadow(-5px 10px 4px #251d1a78);}
+}
+
+#tf-ending .tf-mounted-face {
+  position: absolute;
+  left: 17%; right: 6%; top: 54%;
+  box-sizing: border-box;
+  transform: translateY(-50%) rotate(-2deg);
+  padding: clamp(6px,1.1vw,14px) 2.2%;
+  border-inline: 1px solid #655337;
+  background: repeating-linear-gradient(90deg,#d3bf9644 0 1px,transparent 1px 3px), linear-gradient(105deg,#aa956c,#dfcda4 76%,#c3ac7e);
+  box-shadow: -4px 7px 8px #201a186b;
+  z-index: 3;
+}
+#tf-ending .tf-mounted-face::before,#tf-ending .tf-mounted-face::after {
+  content:'';position:absolute;top:-7%;height:114%;width:clamp(5px,.8vw,10px);
+  border-radius:2px;background:linear-gradient(90deg,#533d29,#b19868 43%,#715538 73%,#4c3928);
+}
+#tf-ending .tf-mounted-face::before {left:-2px;}
+#tf-ending .tf-mounted-face::after {right:-2px;}
+#tf-ending .tf-mounted-face :is(.tf-full-front,.tf-full-back) {margin:0; width:100%;box-shadow:none;}
+#tf-ending .tf-mounted-face .tf-full-back {font-size:clamp(10px,1.5vw,16px);}
+:is(#tf-ending,#cover) .tf-return-table.tf-letter-open .tf-old-letter {
+  z-index:5; writing-mode: horizontal-tb; display:block; left:17%; bottom:13%; width:68%; height:auto;
+  max-height:76%; overflow:auto; padding:clamp(10px,2vw,26px) clamp(15px,3vw,40px);
+  transform:rotate(-2deg);
+}
+#tf-ending .tf-letter-open .tf-letter-line {display:block;margin:.3em 0;color:#796e59;}
+#tf-ending .tf-letter-open .tf-paper-corner {display:none;}
+:is(#tf-ending,#cover) .tf-return-table .tf-letter-confession {margin:.5em 0 0; font: 500 clamp(14px,1.95vw,21px)/1.65 'Kaiti SC','STKaiti','Songti SC',serif; color:#334138;}
+@media(max-width:520px) {
+  :is(#tf-ending,#cover) .tf-return-table {height:clamp(205px,34dvh,248px);}
+  :is(#tf-ending,#cover) .tf-return-table .tf-old-letter {left:4%;bottom:19%;width:19%;height:57%;padding:7px;gap:2px;}
+  :is(#tf-ending,#cover) .tf-return-table .tf-desk-silk {left:21%; width:75%; height:52%;top:28%;}
+  :is(#tf-ending,#cover) .tf-return-table .tf-hover-scroll {left:58%;width:56%;height:26%;}
+  :is(#tf-ending,#cover) .tf-return-table .tf-letter-title {font-size:15px;}
+  :is(#tf-ending,#cover) .tf-return-table .tf-letter-line {font-size:9px;}
+  :is(#tf-ending,#cover) .tf-return-table.tf-letter-open .tf-old-letter {left:5%;width:86%;bottom:12%;height:auto;padding:14px;}
+}
+@media(max-height:480px) and (orientation:landscape) {
+  :is(#tf-ending,#cover) .tf-return-table {height:clamp(145px,42dvh,196px);}
+  :is(#tf-ending,#cover) .tf-return-table .tf-old-letter {padding:6px;gap:2px;}
+  :is(#tf-ending,#cover) .tf-return-table .tf-letter-title {font-size:14px;}
+  :is(#tf-ending,#cover) .tf-return-table .tf-letter-line {font-size:9px;}
+}
+
+/* The cover shows a corner of the same desk below the invitation. */
+#cover .entry-sheet {position:relative;}
+#cover .entry-copy {position:relative;z-index:2;}
+#cover .tf-entry-table {
+  position:absolute;right:0;bottom:0;width:32%;height:clamp(86px,18dvh,156px);
+  pointer-events:none;border:0;border-top:1px solid #c8aa74;
+}
+@media (max-width:700px){#cover .tf-entry-table{display:none;}}
+
+/* Pointer hit testing follows the spindle, wound silk and loose first fold. */
+#tf-ending .tf-return-table .tf-hover-scroll {
+  clip-path: polygon(0 27%,5% 27%,5% 12%,95% 12%,95% 27%,100% 27%,100% 43%,
+    95% 43%,95% 57%,91% 59%,81% 63%,61% 73%,32% 91%,11% 98%,8% 96%,
+    8% 57%,5% 57%,5% 43%,0 43%);
+}
+#tf-ending .tf-hover-scroll:focus-visible .tf-wound-silk {
+  box-shadow: inset 0 0 0 2px #edf0c0, inset 0 0 0 5px #38645a;
+}

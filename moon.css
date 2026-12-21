@@ -1,0 +1,41 @@
+/* Daylight leaves the original mounting intact. Night uses mineral green ink,
+   warm shell-white lettering and spare gold rules, not an image filter. */
+:root.moon-ui{
+  color-scheme:dark;
+  --ink:#f1e9d4;--paper:#263c3b;--sheet:#283e3d;--line:#798675;
+  --red:#d58c71;--seal:#ab6049;--river:#365f54;
+  --moon-frame:#1e3435f2;--moon-button:#2c4544f5;
+  --moon-muted:#c5cabe;--moon-gold:#e1c997;
+}
+.moon-ui body,.moon-ui dialog{color:var(--ink)}
+.moon-ui dialog{outline-color:#55675a}
+.moon-ui dialog::backdrop{background:#101d20ae}
+.moon-ui :is(.mast,.quest){background:linear-gradient(90deg,#1d3234fa,#243d3cee 83%,#243d3c12);border-color:#b69c70}
+.moon-ui :is(.tools button,footer button,#restore,#touch button,.loc,.waypoint,#airText,#sight i,#wake span,#wake small,.pano-top>div,.pano-top nav,.pano-bottom,#panoramaLabels span,#panoramaPin){
+  background:var(--moon-frame);color:var(--ink);border-color:var(--line)
+}
+.moon-ui :is(#feedback,#fullscreenNote:not(:empty)){background:#324f49f5;color:#fff1d0}
+.moon-ui .seal,.moon-ui #wake b{background:#894936;color:#ffecd1;border-color:#d6b78b}
+.moon-ui :is(button,#panoramaPanel button,#panoramaPanel summary,#pastime button){
+  color:var(--ink);background-color:var(--moon-button);border-color:var(--line)
+}
+.moon-ui :is(.choices button:first-child,#interact,#push,#pressure,#finalAction,#mistAction){background:#395d53;color:#fff0d2;border-color:#97a58a}
+.moon-ui button:is(:hover,:focus-visible){background-color:#466057;outline-color:var(--moon-gold)}
+.moon-ui :is(.mast small,.dialog-head small,.quest small,#page small,.river-head small,#bench small,#winch small,#springwork small,#mistTrial header small,.row strong,#finalWork header,.dock-panel dt,#mapStatus.full-hand){
+  color:var(--moon-gold)
+}
+.moon-ui :is(#satchel,#hours p,#photo p,.river-head b){color:var(--moon-muted)}
+.moon-ui #travelDock nav{background:#152b30ef;border-color:#899585;box-shadow:0 3px 18px #07131669}
+.moon-ui #travelDock button{background:transparent;color:#e0e6d6}
+.moon-ui #travelDock button:is(:hover,:focus-visible,[aria-pressed=true]){background:#526a615c;color:#fff0c8}
+.moon-ui .travel-hint{color:#d6e4da;text-shadow:0 1px 4px #07191d}
+.moon-ui :is(#river,#bench,#winch,#springwork,#mistTrial,#finalWork){background:var(--moon-frame);color:var(--ink);border-color:var(--line)}
+.moon-ui .current-lane{background:#425f55}
+.moon-ui #mistTrial{--azurite:#496d7b}
+.moon-ui .mist-cue i{color:var(--moon-gold)}
+.moon-ui #panoramaPanel{color:var(--ink)}
+.moon-ui :is(#paper,#silkWindow,#piece){background-color:#35453e}
+.moon-ui #watches [aria-pressed=true]{border-color:var(--moon-gold)}
+.sky-transition body:not(.quiet-motion) :where(.hud,button,dialog,.loc,.travel-hint,#feedback,#travelDock nav,.quest small,#satchel){
+  transition:color .38s ease,background-color .38s ease,border-color .38s ease
+}

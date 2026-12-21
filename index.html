@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; connect-src 'none'; style-src 'self' file: data: 'unsafe-inline'; script-src 'self' file: data:; object-src 'none'">
+<title>青绿之下</title><link rel="stylesheet" href="ink.css"><link rel="stylesheet" href="chapter.css"><link rel="stylesheet" href="campaign.css"><link rel="stylesheet" href="peak.css"><link rel="stylesheet" href="finale.css"><link rel="stylesheet" href="two-faces-ending.css"><link rel="stylesheet" href="two-faces-table.css"></head>
+<body><link rel="stylesheet" href="silk.css"><link rel="stylesheet" href="panorama.css"><link rel="stylesheet" href="moon.css"><link rel="stylesheet" href="entry.css"><main id="stage" aria-label="青绿之下 · 第三人称游赏"></main>
+<section id="panoramaPanel" hidden aria-label="观山河"><div class="pano-top"><div><small>青绿之下　／　观 山 河</small><h2 id="panoramaState" role="status">本卷全景</h2></div><nav><button data-pano="local">本卷</button><button data-pano="whole">全卷</button><button data-pano="reset">复位构图</button><button data-pano="return">回到人物 <kbd>C / Esc</kbd></button></nav></div>
+<div class="pano-bottom"><p id="panoramaNote" role="status">拖动平移 · 滚轮缩放</p><nav aria-label="山河操作"><button data-pano="locate">定位我</button><button data-pano="out" aria-label="拉远">－</button><button data-pano="in" aria-label="拉近">＋</button><button data-pano="left" aria-label="向左平移">←</button><button data-pano="up" aria-label="向前平移">↑</button><button data-pano="down" aria-label="向后平移">↓</button><button data-pano="right" aria-label="向右平移">→</button><button data-pano="clean">净屏 / 显界</button><button data-pano="photo">山河留影</button><details><summary>视角</summary><button data-pano="turnLeft">左转</button><button data-pano="turnRight">右转</button><button data-pano="tiltUp">抬高</button><button data-pano="tiltDown">降低</button></details></nav></div></section>
+<button id="panoramaPin" hidden aria-label="你在此处，点击定位">● 你在此处</button><div id="panoramaLabels" aria-hidden="true"></div><p id="panoramaFailure" role="status" hidden></p>
+<header class="hud mast"><span class="seal" aria-label="青绿之下">青绿<br>之下</span><div><small>第 一 卷　·　初 入 青 绿</small><h1>烟村水榭</h1></div></header>
+<nav class="hud tools"><button id="look-lock" aria-pressed="false">锁定鼠标</button><button id="original">原画对照 <kbd>O</kbd></button><button id="map">舆图 <kbd>M</kbd></button><button id="pause" aria-label="暂停">Ⅱ</button></nav>
+<footer class="hud"><span class="loc"><i></i><b id="place">桥头岸坡</b></span><button id="clean">净屏 <kbd>V</kbd></button></footer>
+<div id="travelDock" class="hud" hidden>
+  <p class="travel-hint"><span class="mouse-tip"><span id="look-hint" role="status">移动鼠标环视 · 点击锁定</span> ／ WASD 行走 ／ 滚轮前后移动</span><span class="touch-tip">方向键行走 · 单指拖动画面环视</span></p>
+  <nav aria-label="游览工具">
+    <button id="panoramaBtn">观山河 <kbd>C</kbd></button>
+    <button id="dayNightBtn" title="当前晴昼 · 切换至月夜"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="to-night" d="M20 14a8.4 8.4 0 0 1-10-10A8.6 8.6 0 1 0 20 14Z"/><g class="to-day"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></g></svg><span>月夜</span></button>
+    <button id="fullscreenBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg><span>全屏</span></button>
+    <button id="moodBtn" aria-haspopup="dialog" aria-controls="mood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M9 4v6m6 4v6"/></svg>意境</button>
+    <button id="guideBtn" aria-haspopup="dialog" aria-controls="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 5m0 2v1"/></svg>指引</button>
+  </nav><span id="fullscreenNote" role="status"></span>
+</div>
+<dialog id="guide" class="dock-panel" aria-labelledby="guideTitle"><div class="dialog-head"><div><small>青绿之下　／　行 游</small><h2 id="guideTitle">入画指引</h2></div><button data-close aria-label="收起指引">收起 ×</button></div>
+<dl><dt>键鼠行走</dt><dd>WASD 或方向键行走，滚轮前进或后退。移动鼠标环视，点击画面锁定；Esc 释放，再点击画面继续。</dd>
+<dt>探看山水</dt><dd>走近后按 E 做现场动作，F 换笔、撤手或观水。M 看舆图，O 对照原画，V 净屏或恢复。未锁定时按 Esc 暂歇。</dd>
+<dt>观山河</dt><dd>C 或工具栏「观山河」平滑拉远；「本卷 / 全卷」看到六卷相连的完整 3D 山河。左拖平移、右拖环视、滚轮缩放，IJKL 与屏上按钮亦可操作。「定位我」找回人物，C / Esc 返回原近景。观景暂停人物与玩法；挑战和对话中不可进入。减动效时直接切换。</dd>
+<dt>触屏游玩</dt><dd>按屏幕方向键行走，单指拖动画面环视。点屏上按钮互动、细观或操纵机关；净屏后点「显界」恢复。</dd></dl></dialog>
+<dialog id="mood" class="dock-panel" aria-labelledby="moodTitle"><div class="dialog-head"><div><small>青绿之下　／　声 色</small><h2 id="moodTitle">调意境</h2></div><button data-close aria-label="收起意境">收起 ×</button></div><div id="moodPrefs"></div><button id="moodHours" hidden>四时天色</button></dialog>
+<i id="reticle" class="hud" aria-hidden="true" hidden></i>
+<nav id="pastime" class="hud" hidden aria-label="通关赏玩"><button id="hoursBtn">四时天色</button><button id="photoBtn">画卷留影</button></nav>
+<small id="airText" class="hud" hidden></small>
+<div id="touch"><button data-key="KeyW">↑</button><button data-key="KeyA">←</button><button data-key="KeyS">↓</button><button data-key="KeyD">→</button></div>
+<button id="restore" hidden>显界</button>
+<section class="hud quest"><small id="tier">沉寂素卷</small><strong id="objective"></strong><span id="direction"></span><div id="satchel"></div></section>
+<div id="beacon" class="hud waypoint" hidden></div><div id="feedback" role="status"></div>
+<div id="sight" class="hud" aria-hidden="true"></div><div id="wake" hidden><small>气 脉 贯 通</small><b>墨线印</b><span>勾勒定骨 · 浅湾水路已通</span></div>
+<aside class="hud actions"><button id="interact" hidden></button><button id="inspect" hidden></button></aside>
+<section id="river" hidden><div class="river-head"><div><small>水 路　／　浅 湾 撑 篙</small><h2>渡向孤屿</h2></div><b id="stability"></b></div>
+<progress id="voyage" max="1" value="0" aria-label="离靠岸的航程"></progress><p id="forecast"></p><div id="lanes" aria-label="航道与下一处暗沙"></div>
+<p id="waterHint"></p><div class="oars"><button id="outward">W 外道</button><button id="push">撑篙 · 空格</button><button id="inward">S 内道</button><button id="riverPause">暂停</button></div></section>
+<section id="bench" hidden aria-label="虹桥榫卯墨斗尺"><small>虹 桥 榫 卯　／　桥 匠 鲁 安</small><div class="row"><h2 id="joint"></h2><strong id="spare"></strong></div>
+<div class="instrument"><div id="ruler"><i id="green"></i><b id="bob"></b></div><div id="target"><span id="ring"></span><i></i></div></div>
+<p id="strikeHint"></p><div class="choices"><button id="left">A 左扶</button><button id="strike">落槌 · 空格</button><button id="right">D 右扶</button><button id="benchPause">暂停</button></div></section>
+<section id="winch" hidden><small>溪 口 水 磨　／　石 闸</small><h2>提闸放水</h2><progress id="height" max="10" value="0"></progress><p>按住空格或「拉闸」；松手木楔会卡住当前高度。</p><button id="pull">按住拉闸</button> <button id="winchPause">暂停</button></section>
+<section id="springwork" hidden><small>山 泉 煮 茶　／　叠 瀑 引 泉</small><h2>理六渠，润双涧</h2>
+<svg id="channels" viewBox="0 0 275 153" aria-label="六节竹渠，点选旋转；白线表示水流"></svg>
+<p id="basins"></p><progress id="springprogress" max="1.5" aria-label="双池蓄满"></progress><p id="channelhint"></p><div class="choices"><button id="pressure"></button><button id="resetflow">R　复位</button><button id="springpause">暂停</button></div></section>
+<section id="mistTrial" hidden aria-label="踏雾登极">
+<header><small>古 刹 灯 谱　／　踏 雾 登 极</small><span id="mistCount"></span></header>
+<div class="mist-cue"><i id="mistGlyph" aria-hidden="true"></i><div><h2 id="mistBeat" aria-live="polite"></h2><p id="mistCaption"></p></div></div>
+<div id="mistLanes" aria-label="选择落点"><button data-lane="-1">左</button><button data-lane="0">中</button><button data-lane="1">右</button></div>
+<div class="mist-controls"><small id="mistMemory"></small><button id="mistAction">踏步 · 空格</button><button id="mistPause">暂停</button></div></section>
+<section id="finalWork" hidden aria-label="终卷机关"><header><small id="finalSeries"></small><b id="finalCount"></b></header><h2 id="finalName"></h2>
+<svg id="ridges" viewBox="0 0 300 116" role="img" aria-label="六道山脊；空心圈为交会，实心点为笔灵"></svg>
+<progress id="rope" max="1" aria-label="当拍拉网进度"></progress><p id="finalCue"></p><button id="finalAction"></button> <button id="finalPause">暂停</button></section>
+<dialog id="cover" aria-label="案头来信" data-cover="letter">
+  <div id="opening-paper"></div>
+  <section id="departure" hidden>
+    <div class="bridge-view" aria-hidden="true"></div>
+    <div class="departure-panel"><div><h2>青绿之下</h2>
+    <p><kbd>WASD / 方向键</kbd> 行走　<kbd>鼠标</kbd> 环视</p>
+    <p><kbd>E</kbd> 就地动作　 <kbd>F</kbd> 换笔／撤手</p>
+    <p>触屏：方向键行走，拖动画面环视，轻点屏上动作。</p></div>
+    <div class="departure-doors"><button id="begin" type="button" disabled>入卷</button><button id="fresh" type="button" disabled>删除进度</button></div>
+    <p id="saveHint" role="status"></p></div>
+  </section>
+  <dialog id="entry-restart" aria-labelledby="erase-title"><h2 id="erase-title">删除当前进度？</h2>
+    <p>本版本的行程、修复、物证、画眼和结局进度都将清除，无法撤销。声音与操作设置保留。</p>
+    <form method="dialog"><button value="keep" autofocus>保留进度</button><button value="erase">确认删除</button></form>
+  </dialog>
+  <p id="entry-error" role="alert" hidden></p>
+</dialog>
+
+<dialog id="page"><small id="kicker"></small><h2 id="pageTitle"></h2><img id="piece" hidden alt=""><p id="copy"></p><div class="choices" id="choices"></div></dialog>
+<dialog id="plate"><div class="dialog-head"><div><small>绢 本 设 色　／　局 部</small><h2>王希孟《千里江山图》</h2></div><button data-close>返回画境 ×</button></div>
+<div id="paper"><img src="assets/painting-detail.webp" alt="千里江山图高清原画局部：桥在画幅右下，水榭偏左，两者之间是一段青绿岸坡。"></div>
+<div class="caption"><span>北宋 · 王希孟　｜　故宫博物院藏</span><button id="zoom">按原大细看</button></div></dialog>
+<dialog id="atlas"><div class="dialog-head"><div><small>卷 一　／　烟 村 水 榭</small><h2>行旅舆图</h2></div><button data-close>收起 ×</button></div>
+<svg viewBox="-40 -20 54 48" role="img" aria-label="烟村、低木桥、水榭和孤屿的方位；朱点为当前位置。">
+<rect x="-40" y="-20" width="54" height="48" fill="#adc0b1"/><path d="M-20 -23H20V-9Q14 -6 10 -8T0 -6T-10 -9T-20 -7ZM-20 29H20V7Q10 4 0 6T-20 7Z" fill="#e2d8b5"/>
+<ellipse cx="-34" cy="0" rx="3.4" ry="2.7" fill="#dfd1a9"/><g font-size="1.95" fill="#384939"><text x="-38" y="5">孤屿渡口</text><text x="2" y="18">烟村</text><text x="-3" y="25">题诗山坡</text></g>
+<path d="M0 8V-8" stroke="#826b4d" stroke-width="1.8"/><path d="M0 -8V-12L-2 -13H-6.8V-9" fill="none" stroke="#ac8b5c" stroke-width=".48" stroke-dasharray="1 .5"/>
+<rect x="-9.35" y="-10.7" width="5.1" height="4.8" fill="#637d70"/><g font-size="1.9" fill="#384939"><text x="2" y="1">低木桥</text><text x="-12" y="-13">水榭</text></g><circle id="pin" r=".7" fill="#a43c29" stroke="#f3e6c5" stroke-width=".25"/></svg><p id="mapStatus"></p><nav id="visits" aria-label="自由游卷" hidden></nav><div class="choices" id="album"></div></dialog>
+<dialog id="rest"><div class="dialog-head"><div><small>青绿之下　／　行 旅</small><h2>暂歇</h2></div></div><div id="restPrefs"><div id="travelPrefs">
+<label>鼠标灵敏度 <output id="sensitivity-value" for="sensitivity">3.0×</output><input id="sensitivity" type="range" min="50" max="600" step="10" value="300"></label>
+<label>行走速度 <output id="paceValue" for="pace">1.0×</output><input id="pace" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+<details id="audioPrefs"><summary>声音与动态</summary><div class="sound-options">
+<label>静音 <input type="checkbox" id="muted" title="保留全部文字与预警"></label>
+<label>总音量 <output for="mixMaster">100%</output><input id="mixMaster" type="range" min="0" max="100" data-mix="master"></label>
+<label>配乐音量 <output for="mixMusic">100%</output><input id="mixMusic" type="range" min="0" max="100" data-mix="music"></label>
+<label>环境音量 <output for="mixAir">100%</output><input id="mixAir" type="range" min="0" max="100" data-mix="air"></label>
+<label>反馈音量 <output for="mixEffects">100%</output><input id="mixEffects" type="range" min="0" max="100" data-mix="effects"></label>
+<label>环境字幕 <input type="checkbox" id="airSubs"></label>
+<label>减动效 <select id="motionPref"><option value="system">跟随系统</option><option value="still">开启</option><option value="full">关闭</option></select></label>
+</div></details>
+</div></div><label class="option"><input type="checkbox" id="assisted"> 随时显示「丹青相助」</label>
+<div class="choices"><button data-close>继续行旅</button><button id="helpNow" hidden>丹青相助</button><button id="retreat" hidden>退回水榭</button><button id="toTitle">返回标题</button></div></dialog>
+<dialog id="hours"><small>卷 成　／　光 阴</small><h2>四时天色</h2><p>只换画境光影，原作仍见本色。</p><div id="watches"><button data-sky="dawn">晓 · 淡金</button><button data-sky="noon">午 · 清朗</button><button data-sky="dusk">暮 · 琥珀</button><button data-sky="night">夜 · 黛青</button></div><div class="choices"><button id="tourStart">御风展卷</button><button data-close>回到画境</button></div></dialog>
+<dialog id="photo"><small>卷 成　／　记 游</small><h2>画卷留影</h2><p>摄取当前镜头，不含界面。</p><label><input id="noActor" type="checkbox"> 隐去青小墨</label><label id="albumFrameLabel"><input id="albumFrame" type="checkbox"> 手卷印谱边框</label><p id="photoResult" role="status"></p><div class="choices"><button id="printPhoto">收作本地 PNG</button><button data-close>回到画境</button></div></dialog>
+<dialog id="tour"><small>御 风 展 卷　／　北 宋 · 王 希 孟</small><h2>千里江山图</h2><div id="silkWindow"><div id="silkRoll"></div></div><div class="tour-foot"><span id="tourLabel" role="status"></span><input id="tourPos" type="range" min="0" max="10000" step="1" value="0" aria-label="卷首至卷尾" dir="rtl"><button id="tourPlay"></button><button data-close>收卷返回</button></div></dialog>
+<script src="entry.js"></script></body></html>

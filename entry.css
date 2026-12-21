@@ -1,0 +1,28 @@
+:root{--letter-desk:radial-gradient(ellipse at 39% 35%,#b69a763d,transparent 62%),repeating-linear-gradient(4deg,#584a3800 0 5px,#322b2459 6px,#4f433400 7px 17px),linear-gradient(114deg,#4b4134,#70604a 51%,#42392e)}
+#cover,#tf-ending[data-stage=letter]{overflow:hidden;box-sizing:border-box;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:0;border:0;border-radius:0;background:var(--letter-desk);color:#f0e4c8}
+#cover::backdrop,#tf-ending[data-stage=letter]::backdrop{background:#4a4136}
+#cover [hidden]{display:none!important}
+.letter-scene{height:100%;width:100%;display:grid;place-content:center;justify-items:center;grid-template-rows:minmax(0,1fr) auto;gap:0;box-sizing:border-box;padding:4vh 0 max(3vh,env(safe-area-inset-bottom));position:relative}
+.letter-view{width:min(94vw,94vh,940px);height:100%;min-height:0;align-self:center;position:relative}
+.letter-view canvas{width:100%;height:100%;display:block}
+.letter-actions{min-height:48px;display:grid;place-items:center}
+dialog .letter-actions button{background:#3a342a;border:1px solid #b3a084;color:#f0e4cf;font:18px "Kaiti SC","Songti SC",serif;letter-spacing:.23em;padding:.45em 1.1em .45em 1.3em;border-radius:1px;min-height:42px;cursor:pointer}
+.letter-actions button:disabled{visibility:hidden}
+.letter-transcript{position:absolute!important;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#opening-paper{height:100%;width:100%}
+#departure{height:100%;display:grid;grid-template-rows:1fr auto;background:#273e39}
+.bridge-view{background:linear-gradient(0deg,#273e39,transparent 23%),url(assets/bridge.webp) center 49%/cover}
+.departure-panel{width:min(840px,92%);margin:auto;padding:12px 0 max(3.5vh,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;column-gap:2em;color:#f6ecd3}
+.departure-panel h2{font:clamp(27px,4vw,45px) "Kaiti SC",serif;margin:0 0 .24em;letter-spacing:.09em}
+.departure-panel p{margin:.42em 0;font:clamp(14px,1.75vw,18px)/1.55 "Songti SC",serif}.departure-panel kbd{color:#e2c997;font:.9em Georgia,serif}
+.departure-doors{display:grid;align-content:center;gap:.45em}#begin,#fresh,#entry-restart button{min-height:44px;font:17px "Kaiti SC",serif;cursor:pointer}
+#cover #begin{background:#ddd0ae;color:#283d33;border:1px solid #e9d8ae;padding:.6em 1.4em}#cover #fresh{background:none;border:0;color:#d2c9b4;font-size:14px;text-decoration:underline;text-underline-offset:.3em}
+#saveHint{grid-column:1/-1;font-size:13px;color:#d4cbb8}#entry-restart{width:min(360px,78vw);background:#f0e3c8;color:#3b392f;padding:1.5em;border:1px solid #857053}#entry-restart::backdrop{background:#1f221dd4}#entry-restart h2{margin-top:0}#entry-restart form{display:flex;gap:.8em;flex-wrap:wrap}
+#tf-ending[data-stage=letter]>.tf-body{position:absolute;inset:0;margin:0}#tf-ending[data-stage=letter]>:not(.tf-body){display:none}
+@media(max-width:600px){.letter-view{width:99vw}.letter-scene{padding:5vh 0 8vh}.departure-panel{grid-template-columns:1fr}.departure-doors{display:flex;align-items:center;margin-top:.55em}.departure-panel p{line-height:1.55}}
+@media(max-width:600px) and (orientation:portrait){.letter-scene{display:flex;flex-direction:column;align-items:center;justify-content:center}.letter-view{height:79vw;flex:none}.letter-actions{margin-top:1em}}
+#tf-ending .tf-return-table .tf-old-letter{width:14%;height:auto;aspect-ratio:1.27;bottom:23%;border-right:2px solid #baa885}
+.letter-scene .letter-view{position:absolute;inset:0;width:100%;height:100%}
+.letter-scene .letter-actions{position:absolute;inset-inline:0;bottom:max(env(safe-area-inset-bottom),4%);margin:0}
+@media (orientation:portrait){.letter-scene .letter-actions{bottom:max(4%,calc(50% - 37vw - 64px))}}
+@media (max-height:420px){.letter-scene .letter-actions{bottom:1%}}

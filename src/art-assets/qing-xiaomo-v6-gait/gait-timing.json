@@ -1,0 +1,22 @@
+{
+  "Walk": {
+    "speed": 0.98,
+    "duty": 0.64,
+    "stride": 1.1025
+  },
+  "BriskWalk": {
+    "speed": 1.73,
+    "duty": 0.59,
+    "stride": 1.51375
+  },
+  "TravelRun": {
+    "speed": 3.46,
+    "duty": 0.35,
+    "stride": 2.595
+  },
+  "SwiftRun": {
+    "speed": 10.37,
+    "duty": 0.168,
+    "stride": 6.481249999999999
+  }
+}

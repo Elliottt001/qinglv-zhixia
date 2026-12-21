@@ -1,0 +1,2 @@
+首尾字面为本机 Microsoft Word 安装所附的华文行楷 STXingkai Regular。原字体版权为 Changzhou SinoType Technology Co., Ltd.（1991–1998），不是开放字体。两封完整信面在本机排印为固定内容的位图作品；玩家包不包含字体文件、字体子集或可输入任意文字的字体服务。没有下载字体。
+本作新增的动画笔路（src/tools/letters/hand.js）采用 CC0-1.0，与商业字面的字形版权无关。文鱼的字形许可另见 OFL.txt，不用于本信。

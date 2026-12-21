@@ -1,0 +1,86 @@
+{
+  "SEC-01": [
+    {
+      "index": 17,
+      "angle": 0.39269908169872414,
+      "pitch": 0.085,
+      "surveyPixels": 2119
+    },
+    {
+      "index": 18,
+      "angle": 0.39269908169872414,
+      "pitch": 0.085,
+      "surveyPixels": 1570
+    }
+  ],
+  "SEC-02": [
+    {
+      "index": 17,
+      "angle": 0,
+      "pitch": 0.085,
+      "surveyPixels": 8835
+    },
+    {
+      "index": 9,
+      "angle": 4.71238898038469,
+      "pitch": 0.085,
+      "surveyPixels": 2170
+    }
+  ],
+  "SEC-03": [
+    {
+      "index": 10,
+      "angle": 3.9269908169872414,
+      "pitch": 0.085,
+      "surveyPixels": 6946
+    },
+    {
+      "index": 16,
+      "angle": 0.7853981633974483,
+      "pitch": 0.085,
+      "surveyPixels": 2381
+    }
+  ],
+  "SEC-04": [
+    {
+      "index": 18,
+      "angle": 5.497787143782138,
+      "pitch": 0.085,
+      "surveyPixels": 2123
+    },
+    {
+      "index": 10,
+      "angle": 1.9634954084936207,
+      "pitch": 0.085,
+      "surveyPixels": 2488
+    }
+  ],
+  "SEC-05": [
+    {
+      "index": 15,
+      "angle": 1.9634954084936207,
+      "pitch": 0.085,
+      "surveyPixels": 2607
+    },
+    {
+      "index": 10,
+      "angle": 4.319689898685965,
+      "pitch": 0.085,
+      "surveyPixels": 3276
+    }
+  ],
+  "SEC-06": [
+    {
+      "index": 17,
+      "angle": 0,
+      "pitch": 0.085,
+      "surveyPixels": 2609
+    },
+    {
+      "index": 12,
+      "angle": 1.9634954084936207,
+      "pitch": 0.085,
+      "surveyPixels": 2926
+    }
+  ]
+}
